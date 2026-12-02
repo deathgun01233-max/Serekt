@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07131f">
+<title>Мой мессенджер — Онлайн</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#07131f;color:#fff}
+button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}.app{position:relative;width:100%;height:100%;max-width:1100px;margin:auto;overflow:hidden;background:#07131f}
+.screen{display:none;width:100%;height:100%;position:relative}.screen.active{display:flex}.center{align-items:center;justify-content:center;padding:22px}
+.card{width:min(440px,100%);background:#172633ef;border:1px solid #ffffff18;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0009;backdrop-filter:blur(15px);max-height:92%;overflow:auto}
+.logo{text-align:center;font-size:31px;font-weight:800;margin-bottom:8px}.sub{text-align:center;color:#b9c9d5;margin-bottom:24px}
+input{width:100%;padding:15px 16px;margin:6px 0;border-radius:14px;border:1px solid #ffffff1c;background:#0a1823cc;color:#fff;outline:0}
+input:focus{border-color:#64c8ff}.primary{width:100%;padding:14px;border-radius:14px;background:#269fe0;color:#fff;font-weight:700;margin-top:10px}
+.secondary{width:100%;padding:14px;border-radius:14px;background:#ffffff14;color:#fff;font-weight:700;margin-top:10px}
+button:disabled{opacity:.55;cursor:default}.err{color:#ff8585;text-align:center;min-height:20px;margin-top:8px}.ok{color:#6fe6a0;text-align:center;margin-top:8px}
+.note{font-size:12px;color:#93a8b7;line-height:1.45;margin-top:12px}.welcome{text-align:center;line-height:1.55;color:#dce9f0}
+.winter-bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#173b58 0,#0a1e31 42%,#07131f 75%)}
+.moon{position:absolute;right:9%;top:9%;width:70px;height:70px;border-radius:50%;background:#e9f7ff;box-shadow:0 0 35px #dff7ff99}
+.aurora{position:absolute;left:-15%;top:-12%;width:130%;height:55%;opacity:.62;filter:blur(18px);background:radial-gradient(ellipse at 35% 75%,transparent 0 19%,#54e6b144 28%,transparent 44%),radial-gradient(ellipse at 58% 70%,transparent 0 18%,#62d9ff44 29%,transparent 45%),radial-gradient(ellipse at 76% 75%,transparent 0 17%,#8d7cff3a 28%,transparent 43%);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translateX(-4%) skewX(-5deg) scaleY(.95)}to{transform:translateX(4%) skewX(5deg) scaleY(1.08)}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#ccefff 0 1px,transparent 1.5px);background-size:87px 71px,131px 113px;background-position:10px 12px,40px 30px;opacity:.5}
+.mountain{position:absolute;left:-5%;bottom:18%;width:110%;height:35%;background:linear-gradient(145deg,transparent 0 28%,#102b3e 28% 42%,transparent 42%),linear-gradient(35deg,transparent 0 32%,#0d2638 32% 51%,transparent 51%);opacity:.95}
+.snow-ground{position:absolute;left:-10%;bottom:-15%;width:120%;height:40%;background:linear-gradient(#dcecf2,#a8c5d2);border-radius:50% 50% 0 0/22% 22% 0 0;box-shadow:0 -20px 55px #bdefff22}
+.pine{position:absolute;bottom:9%;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:100px solid #071a27;filter:drop-shadow(0 10px 5px #0005)}
+.p1{left:3%;transform:scale(1.3)}.p2{left:15%;bottom:5%;transform:scale(.9)}.p3{right:7%;transform:scale(1.45)}.p4{right:19%;bottom:6%;transform:scale(.85)}
+.pine:after{content:"";position:absolute;left:-28px;top:31px;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:82px solid #0a2330}
+.snow{position:absolute;inset:0;pointer-events:none}.flake{position:absolute;top:-15px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) translateX(45px) rotate(180deg)}}
+.main{flex-direction:column}.header{position:relative;z-index:3;height:64px;display:flex;align-items:center;padding:0 15px;gap:12px;background:#0d1b27b8;border-bottom:1px solid #ffffff18;backdrop-filter:blur(15px)}
+.menu,.searchBtn{font-size:23px;width:42px;height:42px;border-radius:50%;background:#ffffff12;color:#fff}.title{font-size:21px;font-weight:800;flex:1}
+.searchBox{position:relative;z-index:4;padding:9px 12px;background:#0d1b27c9;display:none}.searchBox.show{display:block}.searchBox input{margin:0}
+.chatList{position:relative;z-index:2;flex:1;overflow:auto;background:linear-gradient(90deg,#07131f2a,#07131f55)}
+.chatRow{min-height:74px;display:flex;align-items:center;padding:8px 14px;gap:12px;border-bottom:1px solid #ffffff0d;cursor:pointer;background:#0b1b28a8}
+.avatar{width:52px;height:52px;min-width:52px;border-radius:50%;background:linear-gradient(145deg,#35b6ee,#167bb2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.chatInfo{min-width:0;flex:1}.chatName{font-size:16px;font-weight:700;margin-bottom:5px}.preview{font-size:14px;color:#9eb1bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;color:#9aaeba;padding:35px 20px}.fab{position:absolute;z-index:5;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#269fe0;color:#fff;font-size:27px;box-shadow:0 8px 25px #0008}
+.onlineDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#43e58a;box-shadow:0 0 8px #43e58a;margin-right:5px}
+.chatScreen{display:none;flex-direction:column;background:#07131f}.chatScreen.active{display:flex}.chatHeader{height:62px;background:#0d1b27dd;display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #ffffff14}
+.back{width:42px;height:42px;border-radius:50%;background:transparent;color:#fff;font-size:29px}.smallAvatar{width:42px;height:42px;min-width:42px;font-size:17px}
+.chatHeadInfo{flex:1;min-width:0}.chatHeadName{font-weight:700}.chatHeadStatus{font-size:12px;color:#8fa4b2;margin-top:3px}
+.messages{flex:1;overflow:auto;padding:16px 12px;background:linear-gradient(145deg,#07131f,#0a1b29)}
+.msg{max-width:82%;padding:9px 12px;border-radius:15px;margin:6px 0;background:#172a38;box-shadow:0 1px 3px #0005;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.msg.me{margin-left:auto;background:#20577c}.msg .meta{font-size:10px;color:#aabdc8;text-align:right;margin-top:4px}
+.composer{display:flex;gap:8px;padding:9px;background:#0d1b27dd;border-top:1px solid #ffffff14}.composer input{margin:0;border-radius:20px}.send{width:50px;min-width:50px;height:50px;border-radius:50%;background:#269fe0;color:#fff;font-size:20px}
+.modal{position:absolute;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}.modal.show{display:flex}
+.sheet{width:100%;max-width:650px;background:#172633f2;border-radius:20px 20px 0 0;padding:20px;backdrop-filter:blur(18px);max-height:85%;overflow:auto}
+.sheet h2{margin:0 0 15px}.close{float:right;width:38px;height:38px;border-radius:50%;background:#ffffff15;color:#fff}
+.status{position:relative;z-index:20;padding:6px 10px;text-align:center;background:#102536;color:#9fdcff;font-size:12px;display:none}.status.show{display:block}
+@media(min-width:700px){.app{height:94vh;border-radius:16px;box-shadow:0 15px 60px #0009}}
+</style>
+</head>
+<body><div class="app">
+<section id="auth" class="screen active center">
+ <div class="winter-bg"><div class="stars"></div><div class="aurora"></div><div class="moon"></div><div class="mountain"></div><div class="snow-ground"></div><div class="pine p1"></div><div class="pine p2"></div><div class="pine p3"></div><div class="pine p4"></div><div class="snow" id="snowAuth"></div></div>
+ <div class="card" style="position:relative;z-index:2"><div class="logo">Мой мессенджер</div><div class="sub">Зимняя ночь • Serekt</div>
+  <button class="primary" id="showRegisterBtn">Зарегистрироваться</button><button class="secondary" id="showLoginBtn">Войти в аккаунт</button><div id="authForm"></div>
+  <div class="note">Демо-режим чатов: переписки сохраняются на этом устройстве. Вход должен проверяться сервером официального Telegram-бота.</div>
+ </div>
+</section>
+<section id="welcome" class="screen center"><div class="winter-bg"><div class="stars"></div><div class="aurora"></div><div class="moon"></div><div class="mountain"></div><div class="snow-ground"></div><div class="pine p1"></div><div class="pine p3"></div><div class="snow" id="snowWelcome"></div></div>
+ <div class="card welcome" style="position:relative;z-index:2"><h1>Добро пожаловать!</h1><p>Аккаунт создан. Теперь можно искать участников и переписываться в этом браузере.</p><button class="primary" id="welcomeBtn">Хорошо</button></div>
+</section>
+<section id="main" class="screen main"><div class="winter-bg"><div class="stars"></div><div class="aurora"></div><div class="moon"></div><div class="mountain"></div><div class="snow-ground"></div><div class="pine p1"></div><div class="pine p2"></div><div class="pine p3"></div><div class="pine p4"></div><div class="snow" id="snowMain"></div></div>
+ <div class="header"><button class="menu" id="profileBtn">☰</button><div class="title">Мой мессенджер</div><button class="searchBtn" id="searchBtn">⌕</button></div>
+ <div id="onlineStatus" class="status"></div><div id="searchBox" class="searchBox"><input id="chatSearch" placeholder="Поиск чатов"></div><div id="chatList" class="chatList"></div><button class="fab" id="newChatBtn">✎</button>
+</section>
+<section id="chatScreen" class="screen chatScreen"><div class="chatHeader"><button class="back" id="backBtn">‹</button><div id="chatAvatar" class="avatar smallAvatar">?</div><div class="chatHeadInfo"><div id="chatName" class="chatHeadName">Чат</div><div id="chatStatus" class="chatHeadStatus">локальный чат</div></div></div>
+ <div id="messages" class="messages"></div><div class="composer"><input id="messageInput" placeholder="Сообщение" autocomplete="off"><button class="send" id="sendBtn">➤</button></div>
+</section>
+<div id="modal" class="modal"><div class="sheet"><button class="close" id="closeModalBtn">✕</button><div id="modalBody"></div></div></div>
+</div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="serekt_local_demo_v2";
+/* Подключение официального Telegram-бота:
+   впиши адрес своего backend-сервера и username бота (без @).
+   Сервер должен поддерживать POST /register, /request-code и /verify-code.
+   Сам Telegram Bot Token хранится ТОЛЬКО на сервере, не в HTML. */
+const API_BASE="https://YOUR-BACKEND-DOMAIN.example";
+const BOT_USERNAME="YOUR_OFFICIAL_BOT";
+let db={users:[],messages:{}},me=null,currentChat=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.users)&&x.messages)db=x}catch(e){console.warn("Не удалось прочитать сохранённые данные",e)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("Не удалось сохранить данные. Возможно, память браузера заполнена.")}}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
+function setStatus(t){$("onlineStatus").textContent=t;$("onlineStatus").classList.add("show")}
+function makeSnow(id,count=55){const box=$(id);if(!box)return;for(let i=0;i<count;i++){const f=document.createElement("span");f.className="flake";f.textContent="•";f.style.left=Math.random()*100+"%";f.style.fontSize=(3+Math.random()*7)+"px";f.style.animationDuration=(5+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";box.appendChild(f)}}
+["snowAuth","snowWelcome","snowMain"].forEach(id=>makeSnow(id));
+function usernameOK(u){return /^[A-Za-z0-9_]{3,24}$/.test(u)}
+async function botApi(path,data){
+ if(API_BASE.includes("YOUR-BACKEND-DOMAIN"))throw new Error("Сервер официального бота ещё не подключён.");
+ if(BOT_USERNAME==="YOUR_OFFICIAL_BOT")throw new Error("Не указан username официального бота.");
+ const response=await fetch(API_BASE.replace(/\/$/,"")+path,{
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+ });
+ let result={};try{result=await response.json()}catch{}
+ if(!response.ok)throw new Error(result.error||"Ошибка сервера: "+response.status);
+ return result;
+}
+function showRegister(){
+ $("authForm").innerHTML=`<h2 style="margin:22px 0 8px">Регистрация</h2>
+ <input id="regNick" placeholder="Имя" maxlength="24" autocomplete="name">
+ <input id="regUser" placeholder="Юзернейм (латиница)" maxlength="24" autocomplete="username">
+ <button class="primary" id="registerBtn">Зарегистрироваться</button>
+ <div id="err" class="err" aria-live="polite"></div>
+ <div class="note">Код входа придумывать не нужно. После регистрации привяжите Telegram к официальному боту — только он будет выдавать коды для входа.</div>`;
+ $("registerBtn").addEventListener("click",register);
+ $("regUser").addEventListener("keydown",e=>{if(e.key==="Enter")register()});
+}
+function showLogin(){
+ $("authForm").innerHTML=`<h2 style="margin:22px 0 8px">Вход</h2>
+ <input id="loginUser" placeholder="Юзернейм" autocomplete="username">
+ <button class="secondary" id="requestCodeBtn">Получить код от официального бота</button>
+ <input id="loginCode" placeholder="Код из Telegram" inputmode="numeric" autocomplete="one-time-code">
+ <button class="primary" id="loginBtn">Войти</button>
+ <div id="err" class="err" aria-live="polite"></div>
+ <div class="note">Нажмите «Получить код». Официальный бот отправит одноразовый код в привязанный Telegram. Код нельзя придумать самостоятельно.</div>`;
+ $("requestCodeBtn").addEventListener("click",requestCode);
+ $("loginBtn").addEventListener("click",login);
+ $("loginCode").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+}
+async function register(){
+ const nick=$("regNick").value.trim(),username=$("regUser").value.trim(),err=$("err");
+ if(!nick||!username){err.textContent="Введите имя и юзернейм";return}
+ if(!usernameOK(username)){err.textContent="Юзернейм: 3–24 символа, только латиница, цифры и _";return}
+ if(db.users.some(u=>u.username.toLowerCase()===username.toLowerCase())){err.textContent="Этот юзернейм уже занят на этом устройстве";return}
+ const btn=$("registerBtn");btn.disabled=true;btn.textContent="Создаём аккаунт…";
+ try{
+  const result=await botApi("/register",{name:nick,username});
+  if(!result.telegramLink)throw new Error("Сервер не вернул ссылку для привязки Telegram.");
+  const user={id:result.userId||("u_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8)),nick,username,avatar:nick[0].toUpperCase()};
+  db.users.push(user);save();me=user;
+  $("authForm").innerHTML=`<h2 style="margin:22px 0 8px">Привяжите Telegram</h2>
+   <p class="welcome">Аккаунт <b>@${esc(username)}</b> создан. Откройте официального бота и нажмите Start.</p>
+   <button class="primary" id="openBotBtn">Открыть официального бота</button>
+   <button class="secondary" id="continueBtn">Продолжить</button>
+   <div class="note">После привязки бот сможет отправлять одноразовые коды входа.</div>`;
+  $("openBotBtn").addEventListener("click",()=>window.open(result.telegramLink,"_blank"));
+  $("continueBtn").addEventListener("click",()=>show("welcome"));
+ }catch(e){console.error(e);err.textContent=e.message||"Не удалось зарегистрироваться."}
+ finally{if($("registerBtn")){btn.disabled=false;btn.textContent="Зарегистрироваться"}}
+}
+async function requestCode(){
+ const username=$("loginUser").value.trim(),err=$("err"),btn=$("requestCodeBtn");
+ if(!username){err.textContent="Сначала введите юзернейм";return}
+ if(!usernameOK(username)){err.textContent="Проверьте юзернейм";return}
+ btn.disabled=true;btn.textContent="Отправляем запрос…";
+ try{
+  const result=await botApi("/request-code",{username});
+  err.className="ok";err.textContent=result.message||"Запрос отправлен. Проверьте Telegram от официального бота.";
+  $("loginCode").focus();
+ }catch(e){err.className="err";err.textContent=e.message||"Не удалось запросить код."}
+ finally{btn.disabled=false;btn.textContent="Получить код от официального бота"}
+}
+async function login(){
+ const username=$("loginUser").value.trim(),code=$("loginCode").value.trim(),err=$("err");
+ if(!username||!code){err.textContent="Введите юзернейм и код из Telegram";return}
+ if(!usernameOK(username)){err.textContent="Проверьте юзернейм";return}
+ const btn=$("loginBtn");btn.disabled=true;btn.textContent="Проверяем код…";
+ try{
+  const result=await botApi("/verify-code",{username,code});
+  if(result.valid!==true)throw new Error(result.error||"Неверный или просроченный код.");
+  const user=db.users.find(u=>u.username.toLowerCase()===username.toLowerCase());
+  if(!user)throw new Error("Профиль этого аккаунта не сохранён на данном устройстве. В этой версии чаты и профили хранятся локально.");
+  me=user;openMain();
+ }catch(e){err.className="err";err.textContent=e.message||"Не удалось войти."}
+ finally{btn.disabled=false;btn.textContent="Войти"}
+}
+function openMain(){if(!me){show("auth");return}show("main");setStatus("Чаты в демо-режиме • данные на этом устройстве");renderChats()}
+function chatId(a,b){return[a,b].sort().join("__")}
+function renderChats(){
+const box=$("chatList"),term=($("chatSearch").value||"").trim().toLowerCase();box.innerHTML="";
+const chats=db.users.filter(u=>u.id!==me.id&&(!term||u.nick.toLowerCase().includes(term)||u.username.toLowerCase().includes(term)));
+if(!chats.length){box.innerHTML=`<div class="empty">${term?"Ничего не найдено":"Пока нет других аккаунтов. Создай второй тестовый аккаунт на этом устройстве, чтобы проверить переписку."}</div>`;return}
+chats.forEach(u=>{
+const id=chatId(me.id,u.id),arr=db.messages[id]||[],last=arr[arr.length-1];
+const row=document.createElement("div");row.className="chatRow";
+row.innerHTML=`<div class="avatar">${esc(u.avatar||u.nick[0]||"?")}</div><div class="chatInfo"><div class="chatName">${esc(u.nick)}</div><div class="preview">${last?esc(last.text):"@"+esc(u.username)}</div></div>`;
+row.addEventListener("click",()=>openChat(u.id));box.appendChild(row);
+});
+}
+function openModal(content){$("modalBody").innerHTML=content;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function newChat(){
+openModal(`<h2>Найти пользователя</h2><input id="findUser" placeholder="@username или username"><button class="primary" id="findBtn">Найти</button><div id="findResult"></div><div class="note">Здесь отображаются аккаунты, созданные в этом браузере.</div>`);
+$("findBtn").addEventListener("click",findUser);$("findUser").addEventListener("keydown",e=>{if(e.key==="Enter")findUser()});
+}
+function findUser(){
+const v=$("findUser").value.trim().replace(/^@/,"").toLowerCase(),out=$("findResult");
+if(!v){out.innerHTML='<div class="err">Введите юзернейм</div>';return}
+const u=db.users.find(x=>x.username.toLowerCase()===v);
+if(!u){out.innerHTML='<div class="err">Пользователь не найден</div>';return}
+if(u.id===me.id){out.innerHTML='<div class="empty">Это ваш аккаунт.</div>';return}
+out.innerHTML=`<div class="chatRow" style="margin-top:12px"><div class="avatar">${esc(u.avatar||u.nick[0])}</div><div class="chatInfo"><div class="chatName">${esc(u.nick)}</div><div class="preview">@${esc(u.username)}</div></div></div><button class="primary" id="openFoundChat">Открыть чат</button>`;
+$("openFoundChat").addEventListener("click",()=>openChat(u.id));
+}
+function openChat(uid){
+const other=db.users.find(u=>u.id===uid);if(!other)return;
+currentChat=chatId(me.id,uid);$("chatName").textContent=other.nick;$("chatStatus").textContent="@"+other.username+" • локально";
+$("chatAvatar").textContent=(other.nick[0]||"?").toUpperCase();show("chatScreen");renderMessages();
+}
+function renderMessages(){
+const box=$("messages");box.innerHTML="";
+(db.messages[currentChat]||[]).forEach(m=>{
+const el=document.createElement("div");el.className="msg"+(m.sen
